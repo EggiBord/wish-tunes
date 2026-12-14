@@ -713,6 +713,11 @@ td.actions {
   margin-top: 14px;
 }
 
+.login form .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
 .row {
   display: flex;
   gap: 8px;

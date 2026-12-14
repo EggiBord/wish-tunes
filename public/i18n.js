@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Small bilingual helper: German is the default, English is optional.
+ * Small bilingual helper: English is the default, German is optional.
  * Static text lives in the HTML as data-de / data-en attributes.
  * JavaScript text calls wt.t('Deutsch', 'English').
  */
@@ -11,9 +11,9 @@
 
   function lang() {
     try {
-      return localStorage.getItem(KEY) === 'en' ? 'en' : 'de';
+      return localStorage.getItem(KEY) === 'de' ? 'de' : 'en';
     } catch {
-      return 'de';
+      return 'en';
     }
   }
 

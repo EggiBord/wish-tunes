@@ -724,7 +724,7 @@ app.use((err, req, res, next) => {
 
 const server = app.listen(PORT, HOST, () => {
   console.log('');
-  console.log('🎄  wish-tunes läuft');
+  console.log('🎵  wish-tunes läuft');
   console.log(`    Gäste:     ${publicBase(null)}/`);
   console.log(`    Gastgeber: ${publicBase(null)}/admin`);
   console.log(`    QR-Code:   ${publicBase(null)}/api/qr.png`);

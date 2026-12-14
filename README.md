@@ -4,8 +4,8 @@ Song wishes by QR code. Guests scan a code, find songs and vote. The app sorts t
 votes and writes them into a real Spotify playlist. Playback runs in djay or Spotify. New wishes
 arrive as a Windows notification and as a push on your phone.
 
-The pages and the flyer come in German and English. The **EN** button at the top right switches.
-German stays the default.
+The pages and the flyer come in English and German. English is the default; the **DE** button at
+the top right switches to German.
 
 ![Guest page](docs/guest.png)
 
