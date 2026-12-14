@@ -35,18 +35,41 @@ German stays the default.
 
 ## 1. Create a Spotify app
 
-1. Open <https://developer.spotify.com/dashboard> and create an app.
-2. Add these **Redirect URIs**:
-   - LAN: `http://127.0.0.1:3000/auth/callback`
-   - Tailscale Funnel: `https://<pi>.<tailnet>.ts.net/auth/callback`
+The app needs its own Spotify app in the developer dashboard. This is the "service" that holds the
+client ID, the secret and the allowed redirect address. It is free and takes about five minutes.
 
-   Both may be in the list at the same time.
-3. Choose the **Web API** as the API.
-4. Copy **Client ID** and **Client Secret**.
+1. Open <https://developer.spotify.com/dashboard> and log in with your Spotify account.
+2. Click **Create app**.
+3. Fill in the form:
+   - **App name**: `wish-tunes` (any name works)
+   - **App description**: `Song wishes for my party`
+   - **Website**: leave empty or enter your Funnel address
+   - **Redirect URIs**: `http://127.0.0.1:3000/auth/callback`
+     Click **Add** after typing. If you also use Tailscale Funnel, add
+     `https://<pi>.<tailnet>.ts.net/auth/callback` too. Both may be in the list at the same time.
+   - **Which API/SDKs are you planning to use?**: tick **Web API**
+4. Accept the terms and click **Save**.
+5. Open the new app and click **Settings**:
+   - Copy the **Client ID**.
+   - Click **View client secret** and copy the **Client secret**.
+6. Open **User Management** in the same app and add the e-mail address of your own Spotify account
+   as a user. A new app is in **Development mode**, and only listed accounts may log in. Without
+   this step the login fails with `403`.
+7. Put both values into the `.env`:
 
-The redirect URI must match exactly: same spelling, same port, no trailing slash. With Tailscale
-Funnel the login works from any device. Without Funnel, open the host page on the machine that runs
-the app, or use the paste helper.
+   ```
+   SPOTIFY_CLIENT_ID=your-client-id
+   SPOTIFY_CLIENT_SECRET=your-client-secret
+   ```
+
+The redirect URI must match exactly: same spelling, same port, no trailing slash. The address has to
+be in the list before you click **Log in** in the app. With Tailscale Funnel the login works from any
+device. Without Funnel, open the host page on the machine that runs the app, or use the paste helper
+in section 3.
+
+Your account needs **Spotify Premium**. Spotify refuses playlist changes for free accounts.
+
+Spotify docs: <https://developer.spotify.com/documentation/web-api>
 
 ## 2. Install on a Raspberry Pi
 
@@ -112,29 +135,52 @@ network address, set `PUBLIC_URL` in the `.env`.
 
 ## 5. Tailscale Funnel (public access)
 
-Check the current setup first:
+Funnel gives the app a public HTTPS address like `https://pi.tailnet-abc.ts.net`, even behind a home
+router. Guests then need no WLAN. The app itself stays on your machine; Tailscale only forwards the
+web traffic.
+
+### What has to be on first
+
+Funnel needs four things. Check them in the admin console before you start:
+
+1. **Tailscale 1.38.3 or newer** on the machine: `tailscale version`.
+2. **MagicDNS and HTTPS certificates**: open <https://login.tailscale.com/admin/dns>, turn on
+   **MagicDNS**, then under **HTTPS Certificates** click **Enable HTTPS** and confirm the notice.
+3. **Funnel attribute**: the first `tailscale funnel` command asks for approval in the browser and
+   adds the attribute to your policy file. Accept it once.
+4. **The app must run** and listen locally. Start it with `npm start`.
+
+Docs: <https://tailscale.com/docs/features/tailscale-funnel>
+
+### Turn it on
+
+Look at the current state:
 
 ```bash
 sudo tailscale funnel status
 ```
 
-If port 443 is free, this is enough:
+Start Funnel for this app and keep it running after a reboot:
 
 ```bash
 sudo tailscale funnel --bg 3000
 ```
 
-The output shows the address, for example `https://pi.tailnet-abc.ts.net`.
+The output shows the public address:
 
-If another service already uses port 443, use 8443:
+```
+https://pi.tailnet-abc.ts.net
+|-- / proxy http://127.0.0.1:3000
+```
+
+If another service already uses port 443, use 8443 instead:
 
 ```bash
 sudo tailscale funnel --bg --https=8443 3000
 ```
 
-The address is then `https://pi.tailnet-abc.ts.net:8443`.
-
-`--bg` runs in the background and survives a restart.
+The address is then `https://pi.tailnet-abc.ts.net:8443`. Funnel allows only the ports 443, 8443
+and 10000.
 
 Then in the `.env`:
 
@@ -145,17 +191,28 @@ SPOTIFY_REDIRECT_URI=https://pi.tailnet-abc.ts.net/auth/callback
 
 With port 8443, write the port into both addresses.
 
-Add this redirect URI in the Spotify dashboard too. Restart the app. Open `/admin` through the
-Funnel address. The QR code and the notification address then use this address. The Spotify login
-runs directly through the Funnel, so you no longer need the paste helper.
+Add this redirect URI in the Spotify dashboard too (section 1). Restart the app. Open `/admin`
+through the Funnel address. QR code and notification address then use this public address, and the
+Spotify login runs directly through the Funnel.
 
-Notes:
+### Turn it off
+
+```bash
+sudo tailscale funnel --bg --https=443 3000 off   # remove this one route
+sudo tailscale funnel reset                       # remove all Funnel and Serve routes
+```
+
+`reset` also removes Serve routes that point to other services on the same machine.
+
+### Notes
 
 - Funnel is **public**. Use a long admin PIN and close the wish list after the party.
-- Audio does not run through the Pi. Spotify streams directly to djay. Only pages and API go
+- Audio does not run through the machine. Spotify streams directly to djay. Only pages and API go
   through the Funnel.
-- If 443 is taken, use 8443 or 10000. No path prefix (`--set-path`), or the app paths break.
+- No path prefix (`--set-path`), or the app paths break.
 - The Funnel address must belong to your tailnet domain (`*.ts.net`).
+- Windows: install Tailscale for Windows, log in, open a terminal and run the same
+  `tailscale funnel --bg 3000` there.
 
 ## 6. Play the music (djay or Spotify)
 
@@ -197,14 +254,32 @@ With four decks, djay does not report how the decks hang on the crossfader. The 
 and 3 on the left, decks 2 and 4 on the right. If your setup is different, the crossfader counts
 wrong; line fader and playback state are still correct.
 
-1. In djay Pro: menu at the top left → **Advanced** → at the bottom of the OSC section enter the IP
-   of the machine and the port `9000`. In the same WLAN use the LAN address, on another network the
-   Tailscale IP (`tailscale ip -4` shows it, form `100.x.y.z`). The machine with djay must run
-   Tailscale and be logged in to the same account. The Funnel address does not work, because it only
-   carries HTTPS and OSC runs over UDP.
-2. The **djay Pro** card on the host page shows "connected" as soon as messages arrive. There you
-   also see which song djay plays right now.
-3. To switch detection off: the **Detect played songs automatically** switch in that card.
+OSC needs **djay Pro 6** with the pro features unlocked. Older versions do not send OSC.
+
+1. Open the Advanced settings in djay Pro:
+   - **Windows**: click the menu button (≡) at the top left of the main toolbar, then **Advanced**
+     under **Settings**. Scroll all the way down to **OSC**.
+   - **macOS**: **djay Pro → Settings** (⌘,) and click **Advanced**.
+2. Turn on **Enable OSC**.
+3. Enter the **IP address** and the **Port** of this app:
+   - djay and the app on the same machine: `127.0.0.1` and `9000`
+   - djay on another machine in the same WLAN: the LAN address of the app machine, port `9000`
+   - djay on another network: the Tailscale IP of the app machine (`tailscale ip -4` shows it, form
+     `100.x.y.z`), port `9000`. The machine with djay must run Tailscale and be logged in to the same
+     account.
+
+   The Funnel address does not work here: it only carries HTTPS, and OSC runs over UDP.
+4. **Status** in djay Pro shows whether it sends and how many messages per second it sends. Click
+   **Stop** there to stop sending. djay remembers the setting and starts sending again on the next
+   launch.
+5. The **djay Pro** card on the host page shows "connected" as soon as messages arrive. There you
+   also see which song djay plays right now and whether the deck is audible.
+6. To switch detection off: the **Detect played songs automatically** switch in that card.
+
+If the card stays on "waiting": check the IP and the port, check that both machines see each other
+(`ping <ip>` or `tailscale ping <machine>`), and check the firewall on the app machine (UDP `9000`).
+
+djay manual: <https://help.algoriddim.com/user-manual/djay-pro-windows/settings/osc>
 
 Change or disable the port with `DJAY_OSC_PORT` in the `.env` (default `9000`, `0` = off). The port
 must be open in the firewall of the machine (it is on a standard installation).
