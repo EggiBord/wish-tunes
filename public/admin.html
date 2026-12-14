@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b2b20" />
+    <meta name="robots" content="noindex" />
+    <title>wish-tunes – Host</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/admin">
+        wish-tunes
+        <span class="badge" data-de="Gastgeber" data-en="Host">Gastgeber</span>
+      </a>
+      <nav>
+        <a href="/" target="_blank" rel="noopener" data-de="Gästeseite ↗" data-en="Guest page ↗">
+          Gästeseite ↗
+        </a>
+        <button class="lang-switch" id="lang-switch" type="button">EN</button>
+        <button class="btn ghost small" id="logout" type="button" hidden data-de="Abmelden" data-en="Log out">
+          Abmelden
+        </button>
+      </nav>
+    </header>
+
+    <main class="wrap admin-wrap">
+      <section class="card login" id="login-view" hidden>
+        <h1 data-de="Gastgeber-Login" data-en="Host login">Gastgeber-Login</h1>
+        <p
+          class="muted small"
+          style="margin-top: 8px"
+          data-de="PIN eingeben. Du findest sie in data/admin-pin.txt oder in deiner .env."
+          data-en="Enter the PIN. You find it in data/admin-pin.txt or in your .env."
+        >
+          PIN eingeben. Du findest sie in <code>data/admin-pin.txt</code> oder in deiner
+          <code>.env</code>.
+        </p>
+        <form id="login-form">
+          <input
+            id="pin"
+            type="password"
+            inputmode="numeric"
+            autocomplete="current-password"
+            placeholder="PIN"
+            aria-label="PIN"
+          />
+          <button class="btn primary" type="submit" data-de="Anmelden" data-en="Log in">Anmelden</button>
+        </form>
+        <p class="error" id="login-error" hidden></p>
+      </section>
+
+      <div id="admin-view" hidden>
+        <div class="notice warn" id="banner" hidden style="margin-bottom: 16px"></div>
+
+        <div class="grid">
+          <section class="card">
+            <div class="section-head">
+              <h2>Spotify</h2>
+              <span class="pill" id="spotify-pill">–</span>
+            </div>
+            <div id="spotify-body"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-head">
+              <h2>djay Pro</h2>
+              <span class="pill" id="djay-pill">–</span>
+            </div>
+            <div id="djay-body"></div>
+            <label class="switch" style="margin-top: 10px">
+              <input type="checkbox" id="opt-djay" />
+              <span data-de="Gespielte Songs automatisch erkennen" data-en="Detect played songs automatically">
+                Gespielte Songs automatisch erkennen
+              </span>
+            </label>
+            <p
+              class="hint"
+              data-de="In djay Pro: Menü oben links → Advanced → ganz unten bei OSC die IP dieses Raspberry Pi und den Port eintragen. Im fremden Netz nimmt djay die Tailscale-IP des Pi (siehe README). djay sendet dann Titel, Künstler und die Fader-Stellung an diese App. Ein Deck, den du nur vorhörst, zählt nicht als gespielt."
+              data-en="In djay Pro: menu at the top left → Advanced → at the bottom of the OSC section enter the IP of this Raspberry Pi and the port. On another network use the Tailscale IP of the Pi (see README). djay then sends title, artist and the fader position to this app. A deck you only pre-listen to does not count as played."
+            >
+              In djay Pro: Menü oben links → <b>Advanced</b> → ganz unten bei OSC die IP dieses
+              Raspberry Pi und den Port eintragen. Im fremden Netz nimmt djay die Tailscale-IP des Pi
+              (siehe README). djay sendet dann Titel, Künstler und die Fader-Stellung an diese App.
+              Ein Deck, den du nur vorhörst, zählt nicht als gespielt.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="section-head">
+              <h2>QR-Code</h2>
+              <button
+                class="btn ghost small"
+                id="qr-refresh"
+                type="button"
+                data-de="Neu laden"
+                data-en="Reload"
+              >
+                Neu laden
+              </button>
+            </div>
+            <img
+              class="qr"
+              id="qr-img"
+              src="/api/qr.png"
+              alt="QR-Code zur Gästeseite"
+              width="640"
+              height="640"
+            />
+            <p class="url-row">
+              <input
+                id="public-url"
+                type="text"
+                readonly
+                data-de-aria="Adresse der Gästeseite"
+                data-en-aria="Address of the guest page"
+                aria-label="Adresse der Gästeseite"
+              />
+              <button
+                class="btn ghost small"
+                id="copy-url"
+                type="button"
+                data-de="Kopieren"
+                data-en="Copy"
+              >
+                Kopieren
+              </button>
+            </p>
+            <p
+              class="hint"
+              data-de="Gäste scannen den Code und sind sofort dabei – ohne Login. Die Adresse kommt aus PUBLIC_URL, sonst aus der Adresse dieser Seite."
+              data-en="Guests scan the code and join right away – no login. The address comes from PUBLIC_URL, else from the address of this page."
+            >
+              Gäste scannen den Code und sind sofort dabei – ohne Login. Die Adresse kommt aus
+              <code>PUBLIC_URL</code>, sonst aus der Adresse dieser Seite.
+            </p>
+            <p style="margin-top: 12px">
+              <a class="btn ghost small" href="/flyer" target="_blank" rel="noopener">
+                <span data-de="Flyer zum Ausdrucken ↗" data-en="Flyer to print ↗">Flyer zum Ausdrucken ↗</span>
+              </a>
+            </p>
+          </section>
+
+          <section class="card wide">
+            <h2 data-de="Einstellungen" data-en="Settings">Einstellungen</h2>
+            <label class="switch">
+              <input type="checkbox" id="opt-requests" />
+              <span data-de="Wünsche und Stimmen annehmen" data-en="Accept wishes and votes">
+                Wünsche und Stimmen annehmen
+              </span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" id="opt-autosync" />
+              <span data-de="Playlist automatisch abgleichen" data-en="Sync the playlist automatically">
+                Playlist automatisch abgleichen
+              </span>
+            </label>
+            <div class="notify-box">
+              <h3 data-de="Windows-Benachrichtigungen" data-en="Windows notifications">
+                Windows-Benachrichtigungen
+              </h3>
+              <p
+                class="hint"
+                data-de="Starte windows\start-notifications.cmd auf deinem Windows-PC und trage Server und Token dort ein."
+                data-en="Run windows\start-notifications.cmd on your Windows PC and enter server and token there."
+              >
+                Starte <code>windows\start-notifications.cmd</code> auf deinem Windows-PC und trage
+                Server und Token dort ein.
+              </p>
+              <p class="url-row" style="margin-top: 8px">
+                <input
+                  id="notify-token"
+                  type="text"
+                  readonly
+                  data-de-aria="Benachrichtigungs-Token"
+                  data-en-aria="Notification token"
+                  aria-label="Benachrichtigungs-Token"
+                />
+                <button
+                  class="btn ghost small"
+                  id="copy-token"
+                  type="button"
+                  data-de="Kopieren"
+                  data-en="Copy"
+                >
+                  Kopieren
+                </button>
+              </p>
+
+              <h3 style="margin-top: 20px" data-de="Push aufs Handy (ntfy)" data-en="Push to your phone (ntfy)">
+                Push aufs Handy (ntfy)
+              </h3>
+              <p
+                class="hint"
+                data-de="Installiere die kostenlose App ntfy auf dem Handy und abonniere dieses Thema. Dann kommt jede Meldung als Push an, auch bei gesperrtem Display."
+                data-en="Install the free ntfy app on your phone and subscribe to this topic. Then every message arrives as a push, even with a locked screen."
+              >
+                Installiere die kostenlose App <b>ntfy</b> auf dem Handy und abonniere dieses Thema.
+                Dann kommt jede Meldung als Push an, auch bei gesperrtem Display.
+              </p>
+              <p
+                class="hint"
+                data-de="Das Thema sehen nur du und deine Helfer auf dieser Seite. Gäste sehen es nicht. Gib es nicht weiter: Wer es kennt, kann die Meldungen mitlesen."
+                data-en="Only you and your helpers see this topic on this page. Guests do not see it. Do not share it: anyone who knows it can read the messages."
+              >
+                Das Thema sehen nur du und deine Helfer auf dieser Seite. Gäste sehen es nicht. Gib
+                es nicht weiter: Wer es kennt, kann die Meldungen mitlesen.
+              </p>
+              <p class="url-row" style="margin-top: 8px">
+                <input
+                  id="ntfy-topic"
+                  type="text"
+                  readonly
+                  data-de-aria="ntfy-Thema"
+                  data-en-aria="ntfy topic"
+                  aria-label="ntfy-Thema"
+                />
+                <button
+                  class="btn ghost small"
+                  id="copy-ntfy"
+                  type="button"
+                  data-de="Kopieren"
+                  data-en="Copy"
+                >
+                  Kopieren
+                </button>
+              </p>
+            </div>
+          </section>
+
+          <section class="card wide">
+            <div class="section-head">
+              <h2 data-de="Wünsche" data-en="Wishes">Wünsche</h2>
+              <span class="muted small" id="wish-meta"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th data-de="Song" data-en="Song">Song</th>
+                    <th data-de="Stimmen" data-en="Votes">Stimmen</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="wish-rows"></tbody>
+              </table>
+            </div>
+            <p class="empty" id="wish-empty" hidden data-de="Noch keine Wünsche." data-en="No wishes yet.">
+              Noch keine Wünsche.
+            </p>
+          </section>
+
+          <section class="card wide">
+            <h2 data-de="Verlauf" data-en="History">Verlauf</h2>
+            <ul class="events" id="events"></ul>
+            <p
+              class="muted small"
+              id="events-empty"
+              hidden
+              data-de="Noch keine Ereignisse."
+              data-en="No events yet."
+            >
+              Noch keine Ereignisse.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/i18n.js"></script>
+    <script src="/admin.js"></script>
+  </body>
+</html>

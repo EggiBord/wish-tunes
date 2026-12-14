@@ -1,0 +1,17 @@
+[Unit]
+Description=wish-tunes - song wishes by QR code
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+# Change User and WorkingDirectory to match your machine.
+User=pi
+WorkingDirectory=/home/pi/wish-tunes
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

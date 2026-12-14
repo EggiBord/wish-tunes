@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b2b20" />
+    <title>wish-tunes – Music wishes</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-top">
+        <p class="eyebrow">wish-tunes</p>
+        <button class="lang-switch" id="lang-switch" type="button">EN</button>
+      </div>
+      <h1 data-de="Wünsch dir was" data-en="Make a wish">Wünsch dir was</h1>
+      <p
+        class="lead"
+        data-de="Such einen Song und stimme ab. Je mehr Stimmen, desto weiter oben steht er in der Playlist."
+        data-en="Find a song and vote. The more votes it gets, the higher it sits in the playlist."
+      >
+        Such einen Song und stimme ab. Je mehr Stimmen, desto weiter oben steht er in der Playlist.
+      </p>
+      <p
+        class="event-note"
+        data-de="🎄 Weihnachtsfeier · kein Login nötig"
+        data-en="🎄 Christmas party · no login needed"
+      >
+        🎄 Weihnachtsfeier · kein Login nötig
+      </p>
+    </header>
+
+    <main class="wrap">
+      <section class="card" id="now-card" hidden>
+        <p class="label" data-de="Jetzt läuft" data-en="Now playing">Jetzt läuft</p>
+        <div class="now-body">
+          <img id="now-art" class="art" alt="" hidden />
+          <div class="art art-ph" id="now-art-ph" aria-hidden="true">♪</div>
+          <div style="min-width: 0">
+            <p class="now-title" id="now-title"></p>
+            <p class="muted small" id="now-artists"></p>
+          </div>
+          <span class="pill" id="now-state"></span>
+        </div>
+      </section>
+
+      <div
+        class="notice warn"
+        id="closed"
+        hidden
+        data-de="Die Wunschliste ist gerade geschlossen. Schau später wieder vorbei."
+        data-en="The wish list is closed right now. Please come back later."
+      >
+        Die Wunschliste ist gerade geschlossen. Schau später wieder vorbei.
+      </div>
+      <div
+        class="notice warn"
+        id="offline"
+        hidden
+        data-de="Spotify ist noch nicht verbunden. Sag bitte dem Gastgeber Bescheid."
+        data-en="Spotify is not connected yet. Please tell the host."
+      >
+        Spotify ist noch nicht verbunden. Sag bitte dem Gastgeber Bescheid.
+      </div>
+
+      <section class="card search" id="search-card">
+        <h2 data-de="Song suchen" data-en="Find a song">Song suchen</h2>
+        <form id="search-form" autocomplete="off">
+          <input
+            id="search-input"
+            type="search"
+            data-de-ph="Titel oder Künstler"
+            data-en-ph="Title or artist"
+            data-de-aria="Song oder Künstler suchen"
+            data-en-aria="Search a song or an artist"
+            placeholder="Titel oder Künstler"
+            aria-label="Song oder Künstler suchen"
+            maxlength="120"
+          />
+          <button class="btn primary" type="submit" data-de="Suchen" data-en="Search">Suchen</button>
+        </form>
+        <p
+          class="hint"
+          id="search-hint"
+          data-de="Mindestens 2 Zeichen eingeben."
+          data-en="Type at least 2 characters."
+        >
+          Mindestens 2 Zeichen eingeben.
+        </p>
+        <ul class="results" id="results"></ul>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 data-de="Wunschliste" data-en="Wish list">Wunschliste</h2>
+          <span class="muted small" id="wish-count"></span>
+        </div>
+        <p
+          class="hint"
+          data-de="Jedes Gerät hat eine Stimme pro Song. Tippe ▲ oder ▼, um sie zu ändern."
+          data-en="Each device has one vote per song. Tap ▲ or ▼ to change it."
+        >
+          Jedes Gerät hat eine Stimme pro Song. Tippe ▲ oder ▼, um sie zu ändern.
+        </p>
+        <ol class="wishes" id="wishes"></ol>
+        <p
+          class="empty"
+          id="empty"
+          hidden
+          data-de="Noch keine Wünsche. Mach den Anfang!"
+          data-en="No wishes yet. Go first!"
+        >
+          Noch keine Wünsche. Mach den Anfang!
+        </p>
+      </section>
+
+      <footer
+        class="foot"
+        data-de="🎶 Kein Login nötig · Die Liste aktualisiert sich automatisch 🎉"
+        data-en="🎶 No login needed · The list updates by itself 🎉"
+      >
+        🎶 Kein Login nötig · Die Liste aktualisiert sich automatisch 🎉
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/i18n.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

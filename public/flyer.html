@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>wish-tunes – Flyer</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      :root {
+        --ink: #0b2b20;
+        --muted: #4b6559;
+        --gold: #8a6a12;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #ded9cd;
+        color: var(--ink);
+        font: 11pt/1.45 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      }
+
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px;
+        background: #0b2b20;
+        color: #f4f0e6;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .bar button {
+        padding: 6px 14px;
+        border: 1px solid #e7c568;
+        border-radius: 6px;
+        background: #e7c568;
+        color: #26200f;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .sheet {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 12mm auto;
+        padding: 14mm 16mm 10mm;
+        background: #fff;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      /* Kopf */
+      .head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3mm;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--gold);
+        font-size: 13.5pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      /* Titel */
+      h1 {
+        margin: 8mm 0 2mm;
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: 38pt;
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+
+      .lead {
+        margin: 0 auto 3mm;
+        max-width: 132mm;
+        color: var(--muted);
+        font-size: 11pt;
+        line-height: 1.35;
+      }
+
+      .lead strong {
+        color: var(--ink);
+        font-size: 13.5pt;
+      }
+
+      .lead.en {
+        margin-bottom: 6mm;
+      }
+
+      /* QR */
+      .qr-wrap {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 4mm 0 2mm;
+      }
+
+      .qr-img {
+        display: block;
+        width: 84mm;
+        height: 84mm;
+        padding: 4mm;
+        border: 0.6mm solid var(--ink);
+        border-radius: 3mm;
+      }
+
+      .url-note {
+        margin: 4mm 0 0;
+        color: var(--muted);
+        font-size: 9.5pt;
+        text-align: center;
+      }
+
+      /* Schritte */
+      .steps {
+        display: flex;
+        gap: 4mm;
+        flex: none;
+      }
+
+      .step {
+        flex: 1;
+        padding: 4mm;
+        border: 0.4mm solid rgba(11, 43, 32, 0.35);
+        border-radius: 2mm;
+      }
+
+      .step b {
+        display: block;
+        color: var(--gold);
+        font-size: 14pt;
+        line-height: 1.1;
+      }
+
+      .step span {
+        display: block;
+        margin-top: 1mm;
+        font-size: 9.5pt;
+        font-weight: 600;
+      }
+
+      /* Fuß */
+      .foot {
+        margin-top: 5mm;
+        padding-top: 3mm;
+        border-top: 0.4mm solid rgba(11, 43, 32, 0.3);
+        color: var(--muted);
+        font-size: 9pt;
+        text-align: center;
+      }
+
+      .foot b {
+        color: var(--ink);
+      }
+
+      .symbols {
+        margin: 3mm 0 0;
+        font-size: 13pt;
+        letter-spacing: 0.3em;
+        text-align: center;
+      }
+
+      /* Kleine Bildschirme: ganze Seite sichtbar machen. Druck bleibt A4. */
+      @media screen and (max-width: 880px) {
+        .sheet {
+          zoom: 0.7;
+          margin: 6mm auto;
+        }
+      }
+
+      @media screen and (max-width: 620px) {
+        .sheet {
+          zoom: 0.46;
+          margin: 4mm auto;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .sheet {
+          margin: 0;
+          box-shadow: none;
+          width: auto;
+          min-height: 0;
+          height: 297mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar no-print">
+      <span>Drucken: A4, 100 %, keine Ränder. · Print: A4, 100 %, no margins.</span>
+      <button type="button" onclick="window.print()">Drucken · Print</button>
+    </div>
+
+    <main class="sheet">
+      <div class="head">
+        <p class="eyebrow">🎁 🎄 Weihnachtsfeier · Christmas party 🎄 🎁</p>
+      </div>
+
+      <h1>wish-tunes</h1>
+
+      <p class="lead">
+        <strong>Wünsch dir was</strong><br />
+        Scanne den Code, such deinen Song und stimme ab. Je mehr Stimmen, desto weiter oben steht er
+        in der Playlist.
+      </p>
+      <p class="lead en">
+        <strong>Make a wish</strong><br />
+        Scan the code, find your song and vote. The more votes it gets, the higher it sits in the
+        playlist.
+      </p>
+
+      <div class="qr-wrap">
+        <img class="qr-img" src="/api/qr.png?size=1400" alt="QR-Code zur Wunschliste" />
+        <p class="url-note">
+          📷 Kamera-App öffnen, Code scannen, fertig.<br />
+          📷 Open the camera app, scan the code, done.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>1</b><span>📷 Code scannen<br />Scan the code</span></div>
+        <div class="step"><b>2</b><span>🔍 Song suchen<br />Find your song</span></div>
+        <div class="step"><b>3</b><span>▲ antippen<br />Tap ▲</span></div>
+      </div>
+
+      <p class="foot">
+        <b>Kein Login. Kein Spotify-Konto.</b> Ein eigenes Handy genügt.<br />
+        No login. No Spotify account. Any phone will do.<br />
+        Der Wunsch mit den meisten Stimmen läuft zuerst. · The wish with the most votes plays first.
+      </p>
+      <p class="symbols" aria-hidden="true">🎅 🎁 🎶 ❄️ 🎉 🎵 ❄️ 🎁 🎅</p>
+    </main>
+
+  </body>
+</html>
