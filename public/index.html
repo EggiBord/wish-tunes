@@ -11,15 +11,15 @@
     <header class="hero">
       <div class="hero-top">
         <p class="eyebrow">wish-tunes</p>
-        <button class="lang-switch" id="lang-switch" type="button">EN</button>
+        <button class="lang-switch" id="lang-switch" type="button" title="Switch to German">DE</button>
       </div>
-      <h1 data-de="Wünsch dir was" data-en="Make a wish">Wünsch dir was</h1>
+      <h1 data-de="Wünsch dir was" data-en="Make a wish">Make a wish</h1>
       <p
         class="lead"
         data-de="Such einen Song und stimme ab. Je mehr Stimmen, desto weiter oben steht er in der Playlist."
         data-en="Find a song and vote. The more votes it gets, the higher it sits in the playlist."
       >
-        Such einen Song und stimme ab. Je mehr Stimmen, desto weiter oben steht er in der Playlist.
+        Find a song and vote. The more votes it gets, the higher it sits in the playlist.
       </p>
       <p
         class="event-note"
@@ -32,7 +32,7 @@
 
     <main class="wrap">
       <section class="card" id="now-card" hidden>
-        <p class="label" data-de="Jetzt läuft" data-en="Now playing">Jetzt läuft</p>
+        <p class="label" data-de="Jetzt läuft" data-en="Now playing">Now playing</p>
         <div class="now-body">
           <img id="now-art" class="art" alt="" hidden />
           <div class="art art-ph" id="now-art-ph" aria-hidden="true">♪</div>
@@ -51,7 +51,7 @@
         data-de="Die Wunschliste ist gerade geschlossen. Schau später wieder vorbei."
         data-en="The wish list is closed right now. Please come back later."
       >
-        Die Wunschliste ist gerade geschlossen. Schau später wieder vorbei.
+        The wish list is closed right now. Please come back later.
       </div>
       <div
         class="notice warn"
@@ -60,11 +60,11 @@
         data-de="Spotify ist noch nicht verbunden. Sag bitte dem Gastgeber Bescheid."
         data-en="Spotify is not connected yet. Please tell the host."
       >
-        Spotify ist noch nicht verbunden. Sag bitte dem Gastgeber Bescheid.
+        Spotify is not connected yet. Please tell the host.
       </div>
 
       <section class="card search" id="search-card">
-        <h2 data-de="Song suchen" data-en="Find a song">Song suchen</h2>
+        <h2 data-de="Song suchen" data-en="Find a song">Find a song</h2>
         <form id="search-form" autocomplete="off">
           <input
             id="search-input"
@@ -73,11 +73,11 @@
             data-en-ph="Title or artist"
             data-de-aria="Song oder Künstler suchen"
             data-en-aria="Search a song or an artist"
-            placeholder="Titel oder Künstler"
-            aria-label="Song oder Künstler suchen"
+            placeholder="Title or artist"
+            aria-label="Search a song or an artist"
             maxlength="120"
           />
-          <button class="btn primary" type="submit" data-de="Suchen" data-en="Search">Suchen</button>
+          <button class="btn primary" type="submit" data-de="Suchen" data-en="Search">Search</button>
         </form>
         <p
           class="hint"
@@ -85,14 +85,14 @@
           data-de="Mindestens 2 Zeichen eingeben."
           data-en="Type at least 2 characters."
         >
-          Mindestens 2 Zeichen eingeben.
+          Type at least 2 characters.
         </p>
         <ul class="results" id="results"></ul>
       </section>
 
       <section class="card">
         <div class="section-head">
-          <h2 data-de="Wunschliste" data-en="Wish list">Wunschliste</h2>
+          <h2 data-de="Wunschliste" data-en="Wish list">Wish list</h2>
           <span class="muted small" id="wish-count"></span>
         </div>
         <p
@@ -100,7 +100,7 @@
           data-de="Jedes Gerät hat eine Stimme pro Song. Tippe ▲ oder ▼, um sie zu ändern."
           data-en="Each device has one vote per song. Tap ▲ or ▼ to change it."
         >
-          Jedes Gerät hat eine Stimme pro Song. Tippe ▲ oder ▼, um sie zu ändern.
+          Each device has one vote per song. Tap ▲ or ▼ to change it.
         </p>
         <ol class="wishes" id="wishes"></ol>
         <p
@@ -110,7 +110,7 @@
           data-de="Noch keine Wünsche. Mach den Anfang!"
           data-en="No wishes yet. Go first!"
         >
-          Noch keine Wünsche. Mach den Anfang!
+          No wishes yet. Go first!
         </p>
       </section>
 
@@ -119,7 +119,7 @@
         data-de="🎶 Kein Login nötig · Die Liste aktualisiert sich automatisch 🎉"
         data-en="🎶 No login needed · The list updates by itself 🎉"
       >
-        🎶 Kein Login nötig · Die Liste aktualisiert sich automatisch 🎉
+        🎶 No login needed · The list updates by itself 🎉
       </footer>
     </main>
 

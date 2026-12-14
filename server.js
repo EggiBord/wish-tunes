@@ -34,7 +34,7 @@ function readOrCreate(fileName, valueFactory, mode = 0o600) {
   try {
     fs.writeFileSync(file, `${value}\n`, { mode });
   } catch (err) {
-    console.error('[setup] Datei konnte nicht geschrieben werden:', err.message);
+    console.error('[setup] Could not write file:', err.message);
   }
   return value;
 }
@@ -230,7 +230,7 @@ let lastSyncError = null;
 
 async function syncNow() {
   if (!spotify.isLoggedIn()) {
-    const err = new spotify.SpotifyError('Spotify ist nicht verbunden.', 401);
+    const err = new spotify.SpotifyError('Spotify is not connected.', 401);
     throw err;
   }
   if (syncing) return { started: false };
@@ -244,14 +244,14 @@ async function syncNow() {
   } catch (err) {
     const message =
       err.status === 429
-        ? 'Spotify drosselt die Anfragen (429). Bitte später erneut versuchen.'
-        : err.message || 'Unbekannter Fehler beim Abgleich.';
+        ? 'Spotify is limiting requests (429). Please try again later.'
+        : err.message || 'Unknown error while syncing.';
     store.state.settings.syncError = message;
     if (lastSyncError !== message) {
       lastSyncError = message;
       store.addEvent({
         type: 'error',
-        title: 'Playlist-Abgleich fehlgeschlagen',
+        title: 'Playlist sync failed',
         message,
       });
     }
@@ -269,17 +269,17 @@ function handleDjayPlayed(track) {
     track,
   );
   if (!wish) {
-    console.log(`[djay] Gespielt, aber kein Wunsch dazu: ${track.title} – ${track.artist}`);
+    console.log(`[djay] Played, but no wish matches: ${track.title} – ${track.artist}`);
     return;
   }
   store.markPlayed(wish.id, 'djay');
   store.addEvent({
     type: 'played',
-    title: 'Song gespielt',
-    message: `${wish.title} – ${wish.artists} ist gelaufen.`,
+    title: 'Song played',
+    message: `${wish.title} – ${wish.artists} has played.`,
   });
   scheduleSync();
-  console.log(`[djay] Gespielt: ${wish.title} – ${wish.artists}`);
+  console.log(`[djay] Played: ${wish.title} – ${wish.artists}`);
 }
 
 function scheduleSync() {
@@ -328,7 +328,7 @@ app.use((req, res, next) => {
 
 function requireAdmin(req, res, next) {
   if (!req.isAdmin) {
-    return res.status(401).json({ error: 'unauthorized', message: 'Bitte zuerst anmelden.' });
+    return res.status(401).json({ error: 'unauthorized', message: 'Please log in first.' });
   }
   next();
 }
@@ -381,11 +381,11 @@ app.get(
     if (!spotify.isLoggedIn()) {
       return res.status(503).json({
         error: 'spotify_offline',
-        message: 'Spotify ist noch nicht verbunden. Bitte an den Gastgeber wenden.',
+        message: 'Spotify is not connected yet. Please ask the host.',
       });
     }
     if (!rateLimit(req, 'search', 60, 60 * 1000, req.deviceId)) {
-      return res.status(429).json({ error: 'rate_limited', message: 'Zu viele Suchen. Kurz warten.' });
+      return res.status(429).json({ error: 'rate_limited', message: 'Too many searches. Please wait a moment.' });
     }
     const query = String(req.query.q || '').trim();
     const results = await spotify.searchTracks(query);
@@ -403,13 +403,13 @@ app.post(
     if (!store.state.settings.requestsOpen) {
       return res.status(403).json({
         error: 'closed',
-        message: 'Die Wunschliste ist gerade geschlossen.',
+        message: 'The wish list is closed right now.',
       });
     }
     if (!rateLimit(req, 'wish', 20, 10 * 60 * 1000, req.deviceId)) {
       return res.status(429).json({
         error: 'rate_limited',
-        message: 'Zu viele Wünsche in kurzer Zeit. Bitte später noch einmal.',
+        message: 'Too many wishes in a short time. Please try again later.',
       });
     }
     const trackId = String((req.body && req.body.trackId) || '');
@@ -418,7 +418,7 @@ app.post(
     if (result.existing) {
       return res.status(409).json({
         error: 'duplicate',
-        message: 'Dieser Song steht schon auf der Liste. Gib ihm deine Stimme!',
+        message: 'This song is already on the list. Give it your vote!',
       });
     }
     // Your own wish counts as your vote.
@@ -434,22 +434,22 @@ app.post(
     if (!store.state.settings.requestsOpen) {
       return res.status(403).json({
         error: 'closed',
-        message: 'Die Wunschliste ist gerade geschlossen.',
+        message: 'The wish list is closed right now.',
       });
     }
     if (!rateLimit(req, 'vote', 400, 10 * 60 * 1000, req.deviceId)) {
       return res.status(429).json({
         error: 'rate_limited',
-        message: 'Zu viele Stimmen in kurzer Zeit. Bitte kurz warten.',
+        message: 'Too many votes in a short time. Please wait a moment.',
       });
     }
     const value = Number(req.body && req.body.value);
     if (![1, -1, 0].includes(value)) {
-      return res.status(400).json({ error: 'invalid_vote', message: 'Ungültige Stimme.' });
+      return res.status(400).json({ error: 'invalid_vote', message: 'Invalid vote.' });
     }
     const wish = store.voteWish(String(req.params.id), req.deviceId, value);
     if (!wish) {
-      return res.status(404).json({ error: 'not_found', message: 'Dieser Wunsch existiert nicht mehr.' });
+      return res.status(404).json({ error: 'not_found', message: 'This wish does not exist any more.' });
     }
     scheduleSync();
     res.json({ ok: true, wish: store.publicWish(wish, req.deviceId) });
@@ -460,7 +460,7 @@ app.get(
   '/api/notifications',
   (req, res) => {
     if (!safeEqual(String(req.query.token || ''), NOTIFY_TOKEN)) {
-      return res.status(401).json({ error: 'unauthorized', message: 'Token fehlt oder ist falsch.' });
+      return res.status(401).json({ error: 'unauthorized', message: 'Token missing or wrong.' });
     }
     const after = Number(req.query.after) || 0;
     res.set('Cache-Control', 'no-store');
@@ -493,11 +493,11 @@ app.get('/api/info', (req, res) => {
 
 app.post('/api/admin/login', (req, res) => {
   if (!rateLimit(req, 'login', 10, 10 * 60 * 1000)) {
-    return res.status(429).json({ error: 'rate_limited', message: 'Zu viele Versuche. Bitte warten.' });
+    return res.status(429).json({ error: 'rate_limited', message: 'Too many attempts. Please wait.' });
   }
   const pin = String((req.body && req.body.pin) || '');
   if (!safeEqual(pin, ADMIN_PIN)) {
-    return res.status(401).json({ error: 'wrong_pin', message: 'Die PIN ist falsch.' });
+    return res.status(401).json({ error: 'wrong_pin', message: 'The PIN is wrong.' });
   }
   setCookie(res, 'admin', createSession(), {
     maxAge: SESSION_TTL / 1000,
@@ -594,7 +594,7 @@ app.post(
     const track = trackInfo(await spotify.getTrack(trackId));
     const result = store.addWish(track);
     if (result.existing) {
-      return res.status(409).json({ error: 'duplicate', message: 'Dieser Song steht schon auf der Liste.' });
+      return res.status(409).json({ error: 'duplicate', message: 'This song is already on the list.' });
     }
     scheduleSync();
     res.json({ ok: true, wish: store.publicWish(store.findWish(track.id), req.deviceId) });
@@ -607,7 +607,7 @@ app.delete(
   (req, res) => {
     const removed = store.removeWish(String(req.params.id));
     if (!removed) {
-      return res.status(404).json({ error: 'not_found', message: 'Wunsch nicht gefunden.' });
+      return res.status(404).json({ error: 'not_found', message: 'Wish not found.' });
     }
     scheduleSync();
     res.json({ ok: true });
@@ -655,7 +655,7 @@ app.post(
     if (!code) {
       return res.status(400).json({
         error: 'no_code',
-        message: 'In der eingefügten Adresse ist kein Spotify-Code (code=...) enthalten.',
+        message: 'The pasted address has no Spotify code (code=...) in it.',
       });
     }
     await spotify.exchangeCode(code);
@@ -687,7 +687,7 @@ app.get(
       await spotify.exchangeCode(String(req.query.code));
       res.redirect('/admin?spotify=ok');
     } catch (err) {
-      console.error('[spotify] Login fehlgeschlagen:', err.message);
+      console.error('[spotify] Login failed:', err.message);
       res.redirect('/admin?error=exchange');
     }
   }),
@@ -697,15 +697,15 @@ app.get(
 
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
-    return res.status(404).json({ error: 'not_found', message: 'Unbekannter Aufruf.' });
+    return res.status(404).json({ error: 'not_found', message: 'Unknown request.' });
   }
-  res.status(404).send('Nicht gefunden');
+  res.status(404).send('Not found');
 });
 
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   const status = err instanceof spotify.SpotifyError ? err.status || 502 : 500;
-  const message = err.message || 'Interner Fehler.';
+  const message = err.message || 'Internal error.';
   if (!(err instanceof spotify.SpotifyError) || status >= 500) {
     console.error('[server]', err);
   }
@@ -715,7 +715,7 @@ app.use((err, req, res, next) => {
       message,
     });
   }
-  res.status(500).send('Interner Fehler');
+  res.status(500).send('Internal error');
 });
 
 // ---------------------------------------------------------------------------
@@ -724,20 +724,20 @@ app.use((err, req, res, next) => {
 
 const server = app.listen(PORT, HOST, () => {
   console.log('');
-  console.log('🎵  wish-tunes läuft');
-  console.log(`    Gäste:     ${publicBase(null)}/`);
-  console.log(`    Gastgeber: ${publicBase(null)}/admin`);
-  console.log(`    QR-Code:   ${publicBase(null)}/api/qr.png`);
+  console.log('🎵  wish-tunes is running');
+  console.log(`    Guests:  ${publicBase(null)}/`);
+  console.log(`    Host:    ${publicBase(null)}/admin`);
+  console.log(`    QR code: ${publicBase(null)}/api/qr.png`);
   console.log(`    Spotify-Redirect: ${spotify.REDIRECT_URI}`);
   console.log(`    Push (ntfy): ${ntfy.topicUrl(NTFY_SERVER, NTFY_TOPIC)}`);
   djay.setEnabled(store.state.settings.djayAuto);
   djay.start({ port: DJAY_OSC_PORT, onTrackPlayed: handleDjayPlayed });
   if (spotify.MOCK) {
-    console.log('    Demo-Modus aktiv (SPOTIFY_MOCK=1): Spotify-Aufrufe werden simuliert.');
+    console.log('    Demo mode on (SPOTIFY_MOCK=1): Spotify calls are simulated.');
   } else if (!spotify.isConfigured()) {
-    console.log('    Spotify ist noch nicht eingerichtet (SPOTIFY_CLIENT_ID/SECRET in .env fehlen).');
+    console.log('    Spotify is not set up yet (SPOTIFY_CLIENT_ID/SECRET missing in .env).');
   } else if (!spotify.isLoggedIn()) {
-    console.log('    Spotify ist noch nicht verbunden. Auf der Gastgeber-Seite anmelden.');
+    console.log('    Spotify is not connected yet. Log in on the host page.');
   }
   if (spotify.isLoggedIn() && store.state.settings.autoSync) {
     setTimeout(() => {
@@ -747,7 +747,7 @@ const server = app.listen(PORT, HOST, () => {
 });
 
 function shutdown(signal) {
-  console.log(`\n[server] ${signal} – Daten werden gespeichert …`);
+  console.log(`\n[server] ${signal} – saving data …`);
   store.flush();
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 3000).unref();
@@ -756,6 +756,6 @@ function shutdown(signal) {
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('uncaughtException', (err) => {
-  console.error('[server] Unerwarteter Fehler:', err);
+  console.error('[server] Unexpected error:', err);
   store.flush();
 });

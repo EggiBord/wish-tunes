@@ -12,30 +12,29 @@
     <header class="topbar">
       <a class="brand" href="/admin">
         wish-tunes
-        <span class="badge" data-de="Gastgeber" data-en="Host">Gastgeber</span>
+        <span class="badge" data-de="Gastgeber" data-en="Host">Host</span>
       </a>
       <nav>
         <a href="/" target="_blank" rel="noopener" data-de="Gästeseite ↗" data-en="Guest page ↗">
-          Gästeseite ↗
+          Guest page ↗
         </a>
-        <button class="lang-switch" id="lang-switch" type="button">EN</button>
+        <button class="lang-switch" id="lang-switch" type="button" title="Switch to German">DE</button>
         <button class="btn ghost small" id="logout" type="button" hidden data-de="Abmelden" data-en="Log out">
-          Abmelden
+          Log out
         </button>
       </nav>
     </header>
 
     <main class="wrap admin-wrap">
       <section class="card login" id="login-view" hidden>
-        <h1 data-de="Gastgeber-Login" data-en="Host login">Gastgeber-Login</h1>
+        <h1 data-de="Gastgeber-Login" data-en="Host login">Host login</h1>
         <p
           class="muted small"
           style="margin-top: 8px"
           data-de="PIN eingeben. Du findest sie in data/admin-pin.txt oder in deiner .env."
           data-en="Enter the PIN. You find it in data/admin-pin.txt or in your .env."
         >
-          PIN eingeben. Du findest sie in <code>data/admin-pin.txt</code> oder in deiner
-          <code>.env</code>.
+          Enter the PIN. You find it in data/admin-pin.txt or in your .env.
         </p>
         <form id="login-form">
           <input
@@ -46,7 +45,7 @@
             placeholder="PIN"
             aria-label="PIN"
           />
-          <button class="btn primary" type="submit" data-de="Anmelden" data-en="Log in">Anmelden</button>
+          <button class="btn primary" type="submit" data-de="Anmelden" data-en="Log in">Log in</button>
         </form>
         <p class="error" id="login-error" hidden></p>
       </section>
@@ -72,7 +71,7 @@
             <label class="switch" style="margin-top: 10px">
               <input type="checkbox" id="opt-djay" />
               <span data-de="Gespielte Songs automatisch erkennen" data-en="Detect played songs automatically">
-                Gespielte Songs automatisch erkennen
+                Detect played songs automatically
               </span>
             </label>
             <p
@@ -80,10 +79,10 @@
               data-de="In djay Pro: Menü (≡) oben links → Settings → Advanced → ganz unten Enable OSC einschalten und die IP dieses Rechners sowie den Port 9000 eintragen. Im fremden Netz nimmt djay die Tailscale-IP (siehe README). djay sendet dann Titel, Künstler und die Fader-Stellung an diese App. Ein Deck, den du nur vorhörst, zählt nicht als gespielt."
               data-en="In djay Pro: menu (≡) at the top left → Settings → Advanced → at the bottom turn on Enable OSC and enter the IP of this machine and port 9000. On another network use the Tailscale IP (see README). djay then sends title, artist and the fader position to this app. A deck you only pre-listen to does not count as played."
             >
-              In djay Pro: Menü oben links → <b>Advanced</b> → ganz unten bei OSC die IP dieses
-              Raspberry Pi und den Port eintragen. Im fremden Netz nimmt djay die Tailscale-IP des Pi
-              (siehe README). djay sendet dann Titel, Künstler und die Fader-Stellung an diese App.
-              Ein Deck, den du nur vorhörst, zählt nicht als gespielt.
+              In djay Pro: menu (≡) at the top left → Settings → Advanced → at the bottom turn on
+              Enable OSC and enter the IP of this machine and port 9000. On another network use the
+              Tailscale IP (see README). djay then sends title, artist and the fader position to this
+              app. A deck you only pre-listen to does not count as played.
             </p>
           </section>
 
@@ -97,14 +96,14 @@
                 data-de="Neu laden"
                 data-en="Reload"
               >
-                Neu laden
+                Reload
               </button>
             </div>
             <img
               class="qr"
               id="qr-img"
               src="/api/qr.png"
-              alt="QR-Code zur Gästeseite"
+              alt="QR code to the guest page"
               width="640"
               height="640"
             />
@@ -115,7 +114,7 @@
                 readonly
                 data-de-aria="Adresse der Gästeseite"
                 data-en-aria="Address of the guest page"
-                aria-label="Adresse der Gästeseite"
+                aria-label="Address of the guest page"
               />
               <button
                 class="btn ghost small"
@@ -124,7 +123,7 @@
                 data-de="Kopieren"
                 data-en="Copy"
               >
-                Kopieren
+                Copy
               </button>
             </p>
             <p
@@ -132,41 +131,41 @@
               data-de="Gäste scannen den Code und sind sofort dabei – ohne Login. Die Adresse kommt aus PUBLIC_URL, sonst aus der Adresse dieser Seite."
               data-en="Guests scan the code and join right away – no login. The address comes from PUBLIC_URL, else from the address of this page."
             >
-              Gäste scannen den Code und sind sofort dabei – ohne Login. Die Adresse kommt aus
-              <code>PUBLIC_URL</code>, sonst aus der Adresse dieser Seite.
+              Guests scan the code and join right away – no login. The address comes from
+              PUBLIC_URL, else from the address of this page.
             </p>
             <p style="margin-top: 12px">
               <a class="btn ghost small" href="/flyer" target="_blank" rel="noopener">
-                <span data-de="Flyer zum Ausdrucken ↗" data-en="Flyer to print ↗">Flyer zum Ausdrucken ↗</span>
+                <span data-de="Flyer zum Ausdrucken ↗" data-en="Flyer to print ↗">Flyer to print ↗</span>
               </a>
             </p>
           </section>
 
           <section class="card wide">
-            <h2 data-de="Einstellungen" data-en="Settings">Einstellungen</h2>
+            <h2 data-de="Einstellungen" data-en="Settings">Settings</h2>
             <label class="switch">
               <input type="checkbox" id="opt-requests" />
               <span data-de="Wünsche und Stimmen annehmen" data-en="Accept wishes and votes">
-                Wünsche und Stimmen annehmen
+                Accept wishes and votes
               </span>
             </label>
             <label class="switch">
               <input type="checkbox" id="opt-autosync" />
               <span data-de="Playlist automatisch abgleichen" data-en="Sync the playlist automatically">
-                Playlist automatisch abgleichen
+                Sync the playlist automatically
               </span>
             </label>
             <div class="notify-box">
               <h3 data-de="Windows-Benachrichtigungen" data-en="Windows notifications">
-                Windows-Benachrichtigungen
+                Windows notifications
               </h3>
               <p
                 class="hint"
                 data-de="Starte windows\start-notifications.cmd auf deinem Windows-PC und trage Server und Token dort ein."
                 data-en="Run windows\start-notifications.cmd on your Windows PC and enter server and token there."
               >
-                Starte <code>windows\start-notifications.cmd</code> auf deinem Windows-PC und trage
-                Server und Token dort ein.
+                Run windows\start-notifications.cmd on your Windows PC and enter server and token
+                there.
               </p>
               <p class="url-row" style="margin-top: 8px">
                 <input
@@ -175,7 +174,7 @@
                   readonly
                   data-de-aria="Benachrichtigungs-Token"
                   data-en-aria="Notification token"
-                  aria-label="Benachrichtigungs-Token"
+                  aria-label="Notification token"
                 />
                 <button
                   class="btn ghost small"
@@ -184,28 +183,28 @@
                   data-de="Kopieren"
                   data-en="Copy"
                 >
-                  Kopieren
+                  Copy
                 </button>
               </p>
 
               <h3 style="margin-top: 20px" data-de="Push aufs Handy (ntfy)" data-en="Push to your phone (ntfy)">
-                Push aufs Handy (ntfy)
+                Push to your phone (ntfy)
               </h3>
               <p
                 class="hint"
                 data-de="Installiere die kostenlose App ntfy auf dem Handy und abonniere dieses Thema. Dann kommt jede Meldung als Push an, auch bei gesperrtem Display."
                 data-en="Install the free ntfy app on your phone and subscribe to this topic. Then every message arrives as a push, even with a locked screen."
               >
-                Installiere die kostenlose App <b>ntfy</b> auf dem Handy und abonniere dieses Thema.
-                Dann kommt jede Meldung als Push an, auch bei gesperrtem Display.
+                Install the free ntfy app on your phone and subscribe to this topic. Then every
+                message arrives as a push, even with a locked screen.
               </p>
               <p
                 class="hint"
                 data-de="Das Thema sehen nur du und deine Helfer auf dieser Seite. Gäste sehen es nicht. Gib es nicht weiter: Wer es kennt, kann die Meldungen mitlesen."
                 data-en="Only you and your helpers see this topic on this page. Guests do not see it. Do not share it: anyone who knows it can read the messages."
               >
-                Das Thema sehen nur du und deine Helfer auf dieser Seite. Gäste sehen es nicht. Gib
-                es nicht weiter: Wer es kennt, kann die Meldungen mitlesen.
+                Only you and your helpers see this topic on this page. Guests do not see it. Do not
+                share it: anyone who knows it can read the messages.
               </p>
               <p class="url-row" style="margin-top: 8px">
                 <input
@@ -214,7 +213,7 @@
                   readonly
                   data-de-aria="ntfy-Thema"
                   data-en-aria="ntfy topic"
-                  aria-label="ntfy-Thema"
+                  aria-label="ntfy topic"
                 />
                 <button
                   class="btn ghost small"
@@ -223,7 +222,7 @@
                   data-de="Kopieren"
                   data-en="Copy"
                 >
-                  Kopieren
+                  Copy
                 </button>
               </p>
             </div>
@@ -231,7 +230,7 @@
 
           <section class="card wide">
             <div class="section-head">
-              <h2 data-de="Wünsche" data-en="Wishes">Wünsche</h2>
+              <h2 data-de="Wünsche" data-en="Wishes">Wishes</h2>
               <span class="muted small" id="wish-meta"></span>
             </div>
             <div class="table-wrap">
@@ -240,7 +239,7 @@
                   <tr>
                     <th>#</th>
                     <th data-de="Song" data-en="Song">Song</th>
-                    <th data-de="Stimmen" data-en="Votes">Stimmen</th>
+                    <th data-de="Stimmen" data-en="Votes">Votes</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -248,12 +247,12 @@
               </table>
             </div>
             <p class="empty" id="wish-empty" hidden data-de="Noch keine Wünsche." data-en="No wishes yet.">
-              Noch keine Wünsche.
+              No wishes yet.
             </p>
           </section>
 
           <section class="card wide">
-            <h2 data-de="Verlauf" data-en="History">Verlauf</h2>
+            <h2 data-de="Verlauf" data-en="History">History</h2>
             <ul class="events" id="events"></ul>
             <p
               class="muted small"
@@ -262,7 +261,7 @@
               data-de="Noch keine Ereignisse."
               data-en="No events yet."
             >
-              Noch keine Ereignisse.
+              No events yet.
             </p>
           </section>
         </div>

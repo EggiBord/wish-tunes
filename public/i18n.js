@@ -44,7 +44,7 @@
     const button = scope.querySelector('#lang-switch');
     if (button) {
       button.textContent = code === 'en' ? 'DE' : 'EN';
-      button.title = code === 'en' ? 'Auf Deutsch umschalten' : 'Switch to English';
+      button.title = code === 'en' ? 'Switch to German' : 'Auf Englisch umschalten';
       button.setAttribute('aria-label', button.title);
     }
   }
