@@ -222,9 +222,8 @@ app only collects and sorts the wishes.
 1. Open the playlist in djay or in Spotify.
 2. Start playback there.
 3. When new wishes arrive, refresh djay: **Refresh** in the library menu (`Ctrl+R` on Windows,
-   `Cmd+R` on macOS). Then leave the playlist and open it again. Refresh loads the playlist list,
-   not the content of the open playlist.
-4. djay Automix does not pick up changes. Select the playlist there again as the source.
+   `Cmd+R` on macOS). New songs and the new order then show up in the playlist. djay does not
+   reload by itself.
 
 The guest page shows "Now playing" as soon as djay sends over OSC (section 7). Without OSC, the guest
 page only shows what Spotify reports — with djay that is usually nothing.
@@ -280,6 +279,16 @@ If the card stays on "waiting": check the IP and the port, check that both machi
 (`ping <ip>` or `tailscale ping <machine>`), and check the firewall on the app machine (UDP `9000`).
 
 djay manual: <https://help.algoriddim.com/user-manual/djay-pro-windows/settings/osc>
+
+### The playlist does not refresh by itself
+
+djay reads the Spotify playlist once and then keeps its own copy. The app cannot push changes into
+djay. Reload by hand after a sync:
+
+Press **Refresh** in the djay library menu (`Ctrl+R` on Windows, `Cmd+R` on macOS).
+
+That is all. New songs and the new order then show up in the playlist. You can do it between two
+tracks; a running track keeps playing.
 
 Change or disable the port with `DJAY_OSC_PORT` in the `.env` (default `9000`, `0` = off). The port
 must be open in the firewall of the machine (it is on a standard installation).
