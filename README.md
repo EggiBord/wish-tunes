@@ -337,16 +337,19 @@ sudo systemctl status wish-tunes
 
 The project also runs on Windows. You only need Node.js 20 or newer; there are no native packages.
 
-1. `npm install --omit=dev` and `npm start` in the project folder.
-2. Autostart: a task in Windows Task Scheduler, trigger "At log on", action `node server.js` with
-   the project folder as start folder. Turn off sleep mode.
-3. On the first start the Windows firewall asks. Allow `node.exe` for private networks, otherwise
+1. Install the packages once: `npm install --omit=dev` in the project folder.
+2. Start the server with a double-click on `windows/start-server.cmd`. The file switches to the
+   project folder on its own, checks that Node.js is there and runs `node server.js`. The window
+   shows the log; close it to stop the server. `npm start` in a terminal does the same.
+3. Autostart: a task in Windows Task Scheduler, trigger "At log on", action
+   `cmd /c "<project folder>\windows\start-server.cmd"`. Turn off sleep mode.
+4. On the first start the Windows firewall asks. Allow `node.exe` for private networks, otherwise
    guests in the WLAN cannot reach the page.
-4. Address in the WLAN: `PUBLIC_URL=http://<lan-ip>:3000`. The Spotify redirect stays
+5. Address in the WLAN: `PUBLIC_URL=http://<lan-ip>:3000`. The Spotify redirect stays
    `http://127.0.0.1:3000/auth/callback`.
-5. djay on the same PC: OSC target `127.0.0.1`, port `9000`.
-6. Notifications: `windows/start-notifications.cmd` with `SERVER=http://127.0.0.1:3000`.
-7. From outside: Tailscale Funnel is available for Windows too.
+6. djay on the same PC: OSC target `127.0.0.1`, port `9000`.
+7. Notifications: `windows/start-notifications.cmd` with `SERVER=http://127.0.0.1:3000`.
+8. From outside: Tailscale Funnel is available for Windows too.
 
 ## Running the host page
 
@@ -413,6 +416,7 @@ public/flyer.pdf          A4 flyer, one page
 public/app.js             Guest logic
 public/admin.js           Host logic
 public/style.css          Styling
+windows/start-server.cmd  Starts the server on Windows
 windows/notify.ps1        Windows toasts
 windows/start-notifications.cmd
 deploy/wish-tunes.service systemd unit for the Pi
